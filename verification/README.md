@@ -1,11 +1,11 @@
-# Numerical checks for eighteen statistical proofs
+# Numerical checks for eighteen submitted proofs and two further corrections
 
-These scripts reproduce the calculations cited in seven contributions to *The Book of Statistical Proofs*. Each pull request contains the mathematical argument. The scripts check examples, identities and limiting behavior using separate calculations.
+These scripts reproduce the calculations cited in seven contributions to *The Book of Statistical Proofs* and two additional results prepared on separate branches of this fork. Each pull request contains the mathematical argument. The scripts check examples, identities and limiting behavior using separate calculations.
 
 To reproduce the results, use Python 3.12 in a virtual environment and clone the branch that holds the checks.
 
 ```sh
-git clone --depth 1 --branch verification/november-proofs https://github.com/apolmig/StatProofBook.github.io.git statproof-checks
+git clone --depth 1 --branch research/november-support-checks https://github.com/apolmig/StatProofBook.github.io.git statproof-checks
 cd statproof-checks
 python -m pip install -r verification/requirements.txt
 python verification/run.py
@@ -22,5 +22,7 @@ The checks run on a CPU and use no network access after installation. The final 
 | [Binomial entropy and the variance of sums](https://github.com/StatProofBook/StatProofBook.github.io/pull/356) | Check finite-sample moments, differentiate the asymptotic coefficient symbolically, compare with exact-mass entropy, and convolve binomial laws to check variance and equality conditions. |
 | [Strong law of large numbers](https://github.com/StatProofBook/StatProofBook.github.io/pull/357) | Check truncation and geometric estimates with rational arithmetic, variance addition under pairwise independence, and the bounds for an integrable distribution with infinite variance. |
 | [Gaussian entropy, Deming regression and four probability results](https://github.com/StatProofBook/StatProofBook.github.io/pull/358) | Integrate standardized densities, perturb the Gaussian while preserving the moments, and fit Deming lines by eigendecomposition and numerical optimization. Check a sharp conditional probability bound, normal sample variance, Erlang waiting times and Poisson exposures. |
+
+Two additional check scripts cover the [Gaussian projection and weighted residual sums](https://github.com/apolmig/StatProofBook.github.io/tree/research/gaussian-projection) and the [effect of missing target support in posterior reweighting](https://github.com/apolmig/StatProofBook.github.io/tree/research/importance-support). The corresponding corrections are available on this fork for later consideration.
 
 OpenAI Codex prepared these scripts for [@apolmig](https://github.com/apolmig).
