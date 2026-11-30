@@ -1,0 +1,26 @@
+# Numerical checks for fifteen statistical proofs
+
+These scripts reproduce the calculations cited in seven contributions to *The Book of Statistical Proofs*. Each pull request contains the mathematical argument. The scripts check examples, identities and limiting behavior using separate calculations.
+
+To reproduce the results, use Python 3.12 in a virtual environment and clone the branch that holds the checks.
+
+```sh
+git clone --depth 1 --branch verification/november-proofs https://github.com/apolmig/StatProofBook.github.io.git statproof-checks
+cd statproof-checks
+python -m pip install -r verification/requirements.txt
+python verification/run.py
+```
+
+The checks run on a CPU and use no network access after installation. The final line reports how many scripts passed. Each file in `verification/checks` also runs on its own. Simulations use fixed seeds and check their results against tolerances stated in the code.
+
+| Proofs | What the scripts check |
+| --- | --- |
+| [Birthday collisions and coupon collection](https://github.com/StatProofBook/StatProofBook.github.io/pull/352) | Enumerate all small draw sequences for the birthday problem. Solve a first-step equation on subsets of coupons for the expected collection time. |
+| [Akaike information criterion](https://github.com/StatProofBook/StatProofBook.github.io/pull/353) | Calculate the expected deviance gap exactly for a normal mean and by direct integration for an exponential rate, including small samples. |
+| [Cochran's theorem and a prediction interval](https://github.com/StatProofBook/StatProofBook.github.io/pull/354) | Use rational matrices to check the orthogonal decompositions and a counterexample without rank additivity. Measure new-response prediction coverage across nine fixed-design cases. |
+| [Conjugate priors](https://github.com/StatProofBook/StatProofBook.github.io/pull/355) | Integrate prior kernels in natural coordinates and compare with normalizing constants in Bernoulli, Poisson, exponential and categorical families. Check the posterior update at the boundary of the data space. |
+| [Binomial entropy and the variance of sums](https://github.com/StatProofBook/StatProofBook.github.io/pull/356) | Check finite-sample moments, differentiate the asymptotic coefficient symbolically, compare with exact-mass entropy, and convolve binomial laws to check variance and equality conditions. |
+| [Strong law of large numbers](https://github.com/StatProofBook/StatProofBook.github.io/pull/357) | Check truncation and geometric estimates with rational arithmetic, variance addition under pairwise independence, and the bounds for an integrable distribution with infinite variance. |
+| [Gaussian entropy, Deming regression and four probability results](https://github.com/StatProofBook/StatProofBook.github.io/pull/358) | Integrate standardized densities, perturb the Gaussian while preserving the moments, and fit Deming lines by eigendecomposition and numerical optimization. Check a sharp conditional probability bound, normal sample variance, Erlang waiting times and Poisson exposures. |
+
+OpenAI Codex prepared these scripts for [@apolmig](https://github.com/apolmig).
