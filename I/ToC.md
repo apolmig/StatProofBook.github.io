@@ -627,6 +627,7 @@ title: "Table of Contents"
    &emsp;&ensp; 3.7.3. **[Special case of gamma distribution](/P/chi2-gam2)** (2) <br>
    &emsp;&ensp; 3.7.4. **[Probability density function](/P/chi2-pdf)** <br>
    &emsp;&ensp; 3.7.5. **[Raw moments](/P/chi2-momraw)** <br>
+   &emsp;&ensp; 3.7.6. *[Noncentral chi-squared distribution](/D/ncchi2)* <br>
    
    <p id="F-distribution"></p>
    3.8. F-distribution <br>
@@ -706,6 +707,7 @@ title: "Table of Contents"
    &emsp;&ensp; 4.1.21. **[Conditions for independence](/P/mvn-ind)** <br>
    &emsp;&ensp; 4.1.22. **[Independence of products](/P/mvn-indprod)** <br>
    &emsp;&ensp; 4.1.23. **[Drawing samples](/P/mvn-samp)** <br>
+   &emsp;&ensp; 4.1.24. **[Distribution of a projected squared length](/P/mvn-cochran)** <br>
    
    <p id="Bivariate normal distribution"></p>
    4.2. Bivariate normal distribution <br>

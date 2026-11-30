@@ -507,6 +507,7 @@ Templates: **[Proof](/P/-temp-)** – *[Definition](/D/-temp-)*
 - **[Special case of gamma distribution](/P/chi2-gam2)** (2)
 - **[Probability density function](/P/chi2-pdf)**
 - **[Raw moments](/P/chi2-momraw)**
+- *[Noncentral chi-squared distribution](/D/ncchi2)*
 ### F-distribution
 - *[Definition](/D/f)*
 - **[Probability density function](/P/f-pdf)**
@@ -571,6 +572,7 @@ Templates: **[Proof](/P/-temp-)** – *[Definition](/D/-temp-)*
 - **[Conditions for independence](/P/mvn-ind)**
 - **[Independence of products](/P/mvn-indprod)**
 - **[Drawing samples](/P/mvn-samp)**
+- **[Distribution of a projected squared length](/P/mvn-cochran)**
 ### Bivariate normal distribution
 - *[Definition](/D/bvn)*
 - **[Probability density function](/P/bvn-pdf)**

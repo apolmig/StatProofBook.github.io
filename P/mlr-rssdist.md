@@ -52,13 +52,13 @@ $$ \label{eq:mlr}
 y = X\beta + \varepsilon, \; \varepsilon \sim \mathcal{N}(0, \sigma^2 V)
 $$
 
-and consider estimation using [weighted least squares](/P/mlr-wls). Then, the [residual sum of squares](/D/rss) $\hat{\varepsilon}^\mathrm{T} \hat{\varepsilon}$, divided by the true [error variance](/D/mlr) $\sigma^2$, follows a [chi-squared distribution](/D/chi2) with $n-p$ [degrees of freedom](/D/dof)
+where $V$ is positive definite, $\sigma>0$ and the $n\times p$ design matrix $X$ has full column rank with $0<p<n$. Let $\hat{\beta}$ be the [weighted least-squares estimate](/P/mlr-wls) and let $\hat{\varepsilon}=y-X\hat{\beta}$ denote the residuals in the original coordinates. The weighted residual sum of squares has the distribution
 
 $$ \label{eq:mlr-rss-dist}
-\frac{\hat{\varepsilon}^\mathrm{T} \hat{\varepsilon}}{\sigma^2} \sim \chi^2(n-p)
+\frac{\hat{\varepsilon}^\mathrm{T} V^{-1} \hat{\varepsilon}}{\sigma^2} \sim \chi^2(n-p).
 $$
 
-where $n$ and $p$ are the dimensions of the $n \times p$ [design matrix](/D/mlr) $X$.
+For $V=I_n$ the numerator is the ordinary [residual sum of squares](/D/rss).
 
 
 **Proof:** Consider an $n \times n$ square matrix $W$, such that
@@ -67,7 +67,7 @@ $$ \label{eq:W-def}
 W V W^\mathrm{T} = I_n \; .
 $$
 
-Then, left-multiplying the regression model in \eqref{eq:mlr} with $W$ gives
+This implies $W^\mathrm{T}W=V^{-1}$. Then, left-multiplying the regression model in \eqref{eq:mlr} with $W$ gives
 
 $$ \label{eq:mlr-W-s1}
 Wy = WX\beta + W\varepsilon, \; W\varepsilon \sim \mathcal{N}(0, \sigma^2 W V W^\mathrm{T})
@@ -85,56 +85,55 @@ $$ \label{eq:y-tilde-dist}
 \tilde{y} \sim \mathcal{N}(\tilde{X} \beta, \sigma^2 I_n) \; .
 $$
 
-With that, we have obtained a [linear regression model](/D/mlr) with independent observations. [Cochran's theorem for multivariate normal variables](/P/mvn-cochran) states that, for an $n$-dimensional [normal random vector](/D/mvn) whose [covariance matrix](/D/covmat) is a scalar multiple of the identity matrix, a specific squared form will follow a [non-central chi-squared distribution](/D/ncchi2) where the degrees of freedom and the non-centrality paramter depend on the matrix in the quadratic form:
+For a symmetric idempotent matrix $A$ of positive rank, the [Gaussian projection theorem](/P/mvn-cochran) gives the [noncentral chi-squared law](/D/ncchi2)
 
 $$ \label{eq:mvn-cochran}
-x \sim \mathcal{N}(\mu, \sigma^2 I_n) \quad \Rightarrow \quad y = x^\mathrm{T} A x /\sigma^2 \sim \chi^2\left( \mathrm{rk}(A), \mu^\mathrm{T} A \mu \right) \; .
+x \sim \mathcal{N}(\mu,\sigma^2 I_n)
+\quad\Rightarrow\quad
+\frac{x^\mathrm{T} A x}{\sigma^2}\sim
+\chi^2\!\left(\mathrm{rk}(A),\frac{\mu^\mathrm{T}A\mu}{\sigma^2}\right).
 $$
 
-First, we [formulate the residuals](/P/mlr-mat) in terms of transformed measurements $\tilde{y}$:
+[Least squares in the transformed coordinates](/P/mlr-mat) gives the fitted-value projector $\tilde{P}=\tilde{X}(\tilde{X}^\mathrm{T}\tilde{X})^{-1}\tilde{X}^\mathrm{T}$ and the residual projector $\tilde{R}=I_n-\tilde{P}$. In particular, the residual vector in these coordinates is
 
 $$ \label{eq:rss-y-s1}
-\begin{array}{rlcl}
-\hat{\varepsilon} & = \tilde{y} - \tilde{X} \hat{\beta} & \quad \text{where} \quad & \hat{\beta} = (\tilde{X}^\mathrm{T} \tilde{X})^{-1} \tilde{X}^\mathrm{T} \tilde{y} \\
-& = (I_n - \tilde{P}) \tilde{y} & \quad \text{where} \quad & \tilde{P} = \tilde{X} (\tilde{X}^\mathrm{T} \tilde{X})^{-1} \tilde{X}^\mathrm{T} \\
-& = \tilde{R} \tilde{y} & \quad \text{where} \quad & \tilde{R} = I_n - \tilde{P} \; .
-\end{array}
+W\hat{\varepsilon}=W(y-X\hat{\beta})=\tilde{y}-\tilde{X}\hat{\beta}
+=\tilde{R}\tilde{y}.
 $$
 
-Next, we observe that the residual sum of squares can be represented as a quadratic form:
+Taking squared lengths gives
 
 $$ \label{eq:rss-y-s2}
-\frac{1}{\sigma^2} \sum_{i=1}^{n} \hat{\varepsilon}_i^2 = \frac{\hat{\varepsilon}^\mathrm{T} \hat{\varepsilon}}{\sigma^2} = \tilde{y}^\mathrm{T} \tilde{R}^\mathrm{T} \tilde{R} \tilde{y} / \sigma^2
+\hat{\varepsilon}^\mathrm{T} V^{-1}\hat{\varepsilon}
+=(W\hat{\varepsilon})^\mathrm{T}(W\hat{\varepsilon})
+=\tilde{y}^\mathrm{T}\tilde{R}^\mathrm{T}\tilde{R}\tilde{y}.
 $$
 
-Because the [residual-forming matrix](/D/rfmat) $\tilde{R}$ is [symmetric](/P/mlr-symm) and [idempotent](/P/mlr-idem), we have $\tilde{R}^\mathrm{T} = \tilde{R}$ and $\tilde{R}^2 = \tilde{R}$, such that:
+Since $\tilde{R}$ is [symmetric](/P/mlr-symm) and [idempotent](/P/mlr-idem), this reduces to
 
 $$ \label{eq:rss-y-s3}
-\frac{\hat{\varepsilon}^\mathrm{T} \hat{\varepsilon}}{\sigma^2} = \tilde{y}^\mathrm{T} \tilde{R} \tilde{y} / \sigma^2 \; .
+\frac{\hat{\varepsilon}^\mathrm{T} V^{-1}\hat{\varepsilon}}{\sigma^2}
+=\frac{\tilde{y}^\mathrm{T}\tilde{R}\tilde{y}}{\sigma^2}.
 $$
 
-Since $\tilde{R}$ is idempotent, its rank is equal to its trace, such that:
+The columns of $\tilde{X}$ span a space of dimension $p$. The residual projector maps onto its orthogonal complement and annihilates every column of $\tilde{X}$. Thus
 
 $$ \label{eq:R-rk-tr}
-\mathrm{rk}(\tilde{R}) = \mathrm{tr}(\tilde{R}) \; .
+\mathrm{rk}(\tilde{R})=n-p,\qquad \tilde{R}\tilde{X}\beta=0.
 $$
 
-With that, we can apply Cochran's theorem given by \eqref{eq:mvn-cochran} which yields
+Applying $\eqref{eq:mvn-cochran}$ with the mean from $\eqref{eq:y-tilde-dist}$ gives
 
 $$ \label{eq:rss-dist}
-\begin{split}
-      \frac{\hat{\varepsilon}^\mathrm{T} \hat{\varepsilon}}{\sigma^2}
-&\sim \chi^2\left( \mathrm{rk}(\tilde{R}), \, \beta^\mathrm{T} \tilde{X}^\mathrm{T} \tilde{R} \tilde{X} \beta \right) \\
-&\sim \chi^2\left( \mathrm{tr}(I_n - \tilde{P}), \, \beta^\mathrm{T} \tilde{X}^\mathrm{T} (I_n - \tilde{P}) \tilde{X} \beta \right) \\
-&\sim \chi^2\left( \mathrm{tr}(I_n) - \mathrm{tr}( \tilde{X} (\tilde{X}^\mathrm{T} \tilde{X})^{-1} \tilde{X}^\mathrm{T} ), \, \beta^\mathrm{T} (\tilde{X}^\mathrm{T} \tilde{X} - \tilde{X}^\mathrm{T} \tilde{X} (\tilde{X}^\mathrm{T} \tilde{X})^{-1} \tilde{X}^\mathrm{T} \tilde{X}) \beta \right) \\
-&\sim \chi^2\left( \mathrm{tr}(I_n) - \mathrm{tr}( \tilde{X}^\mathrm{T} \tilde{X} (\tilde{X}^\mathrm{T} \tilde{X})^{-1} ), \, \beta^\mathrm{T} (\tilde{X}^\mathrm{T} \tilde{X} - \tilde{X}^\mathrm{T} \tilde{X}) \beta \right) \\
-&\sim \chi^2\left( \mathrm{tr}(I_n) - \mathrm{tr}(I_p), \, \beta^\mathrm{T} 0_{pp} \beta \right) \\
-&\sim \chi^2\left( n - p, \, 0 \right) \; .
-\end{split}
+\frac{\tilde{y}^\mathrm{T}\tilde{R}\tilde{y}}{\sigma^2}
+\sim\chi^2\!\left(n-p,\frac{(\tilde{X}\beta)^\mathrm{T}\tilde{R}\tilde{X}\beta}{\sigma^2}\right)
+=\chi^2(n-p,0).
 $$
 
-Because a [non-central chi-squared distribution with non-centrality parameter of zero reduces to the central chi-squared distribution](/P/ncchi2-chi2), we obtain our final result:
+By the [definition of the noncentral chi-squared distribution](/D/ncchi2), this is the central law, proving
 
 $$ \label{eq:rss-dist-qed}
-\frac{\hat{\varepsilon}^\mathrm{T} \hat{\varepsilon}}{\sigma^2} \sim \chi^2(n-p) \; .
+\frac{\hat{\varepsilon}^\mathrm{T} V^{-1}\hat{\varepsilon}}{\sigma^2}\sim\chi^2(n-p).
 $$
+
+The weight matters even for two observations. Take an intercept-only model and let $V$ have unit diagonal and off-diagonal entries $\rho$, with $-1<\rho<1$. The fitted intercept is the sample mean, so the unweighted sum of squares is $(y_1-y_2)^2/2$. Since $\mathrm{Var}(y_1-y_2)=2\sigma^2(1-\rho)$, dividing that sum by $\sigma^2$ gives $(1-\rho)$ times a $\chi^2(1)$ variable.
