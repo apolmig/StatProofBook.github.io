@@ -1,4 +1,4 @@
-# Numerical checks for fifteen statistical proofs
+# Numerical checks for sixteen statistical proofs
 
 These scripts reproduce the calculations cited in seven contributions to *The Book of Statistical Proofs*. Each pull request contains the mathematical argument. The scripts check examples, identities and limiting behavior using separate calculations.
 
@@ -16,7 +16,7 @@ The checks run on a CPU and use no network access after installation. The final 
 | Proofs | What the scripts check |
 | --- | --- |
 | [Birthday collisions and coupon collection](https://github.com/StatProofBook/StatProofBook.github.io/pull/352) | Enumerate all small draw sequences for the birthday problem. Solve a first-step equation on subsets of coupons for the expected collection time. |
-| [Akaike information criterion](https://github.com/StatProofBook/StatProofBook.github.io/pull/353) | Calculate the expected deviance gap exactly for a normal mean and by direct integration for an exponential rate, including small samples. |
+| [Akaike information criterion and Wilks' theorem](https://github.com/StatProofBook/StatProofBook.github.io/pull/353) | Calculate the expected deviance gap for normal and exponential samples. Solve nine constrained Gaussian fits exactly. Check profile-interval coverage, a binomial likelihood ratio and a curved Gaussian null. |
 | [Cochran's theorem and a prediction interval](https://github.com/StatProofBook/StatProofBook.github.io/pull/354) | Use rational matrices to check the orthogonal decompositions and a counterexample without rank additivity. Measure new-response prediction coverage across nine fixed-design cases. |
 | [Conjugate priors](https://github.com/StatProofBook/StatProofBook.github.io/pull/355) | Integrate prior kernels in natural coordinates and compare with normalizing constants in Bernoulli, Poisson, exponential and categorical families. Check the posterior update at the boundary of the data space. |
 | [Binomial entropy and the variance of sums](https://github.com/StatProofBook/StatProofBook.github.io/pull/356) | Check finite-sample moments, differentiate the asymptotic coefficient symbolically, compare with exact-mass entropy, and convolve binomial laws to check variance and equality conditions. |
