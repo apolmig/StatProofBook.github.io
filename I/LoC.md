@@ -352,6 +352,9 @@ Templates: **[Proof](/P/-temp-)** – *[Definition](/D/-temp-)*
 - **[Leave-one-out predictive density](/P/cv-loo)**
 ### Bayes classification
 - **[Decision threshold under asymmetric error costs](/P/bc-thr)**
+### Importance sampling
+- *[Importance sampling and importance weights](/D/iw)*
+- **[Strong consistency and the effect of incomplete support](/P/is-snis)**
 
 # Chapter II: Probability Distributions
 ## Univariate discrete distributions

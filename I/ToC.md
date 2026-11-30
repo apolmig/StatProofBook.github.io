@@ -438,6 +438,11 @@ title: "Table of Contents"
    6.3. Bayes classification <br>
    &emsp;&ensp; 6.3.1. **[Decision threshold under asymmetric error costs](/P/bc-thr)** <br>
 
+   <p id="Importance sampling"></p>
+   6.4. Importance sampling <br>
+   &emsp;&ensp; 6.4.1. *[Importance sampling and importance weights](/D/iw)* <br>
+   &emsp;&ensp; 6.4.2. **[Strong consistency and the effect of incomplete support](/P/is-snis)** <br>
+
 
 <br>
 <h3 id="Probability Distributions">Chapter II: Probability Distributions</h3>

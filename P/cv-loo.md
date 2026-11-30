@@ -27,7 +27,7 @@ username: "aloctavodia"
 ---
 
 
-**Theorem:** Let $y = \left\lbrace y_1, \ldots, y_n \right\rbrace$ be a [data set](/D/data) and let $y_i$ be the observation that is left out in the $i$-th [cross-validation](/D/cv) fold, with $y_{\neg i} = y \setminus \left\lbrace y_i \right\rbrace$. Assume a [generative model](/D/gm) with [model parameters](/D/para) $\theta$, [likelihood function](/D/lf) $p(y \vert \theta)$ and [prior distribution](/D/prior) $p(\theta)$, and assume that the observations are [conditionally independent](/D/ind-cond) given $\theta$. Then, the [leave-one-out](/D/loo) [posterior predictive density](/D/post-pred) of the left-out observation is the harmonic mean of its likelihood with respect to the full posterior distribution:
+**Theorem:** Let $y = \left\lbrace y_1, \ldots, y_n \right\rbrace$ be a [data set](/D/data) and let $y_i$ be the observation that is left out in the $i$-th cross-validation fold, with $y_{\neg i} = y \setminus \left\lbrace y_i \right\rbrace$. Assume a [generative model](/D/gm) with [model parameters](/D/para) $\theta$, [likelihood function](/D/lf) $p(y \vert \theta)$ and [prior distribution](/D/prior) $p(\theta)$, and assume that the observations are [conditionally independent](/D/ind-cond) given $\theta$. Let the marginal likelihoods $p(y)$ and $p(y_{\neg i})$ be finite and positive. Assume $0<p(y_i\vert\theta)<\infty$ almost surely under the leave-one-out posterior $p(\theta\vert y_{\neg i})$. Then, the leave-one-out [posterior predictive density](/D/post-pred) of the left-out observation is the harmonic mean of its likelihood with respect to the full posterior distribution:
 
 $$ \label{eq:lpd-hm}
 p(y_i \vert y_{\neg i}) = \frac{1}{\mathrm{E}_{\theta \vert y}\!\left[ \frac{1}{p(y_i \vert \theta)} \right]} \; .
@@ -46,7 +46,7 @@ $$ \label{eq:ml-loo}
 p(y_{\neg i}) = \int p(y_{\neg i} \vert \theta) \, p(\theta) \, \mathrm{d}\theta \; .
 $$
 
-Because the observations are [conditionally independent](/D/ind-cond) given $\theta$, the likelihood factorizes as $p(y \vert \theta) = p(y_i \vert \theta) \, p(y_{\neg i} \vert \theta)$, such that
+Because the observations are [conditionally independent](/D/ind-cond) given $\theta$, the likelihood factorizes as $p(y \vert \theta) = p(y_i \vert \theta) \, p(y_{\neg i} \vert \theta)$, and the positivity assumption permits division by the held-out likelihood in $\eqref{eq:ml-loo}$. Thus
 
 $$ \label{eq:ml-loo-fact}
 p(y_{\neg i}) = \int \frac{1}{p(y_i \vert \theta)} \, p(y \vert \theta) \, p(\theta) \, \mathrm{d}\theta \; .
@@ -64,4 +64,14 @@ $$
 p(y_i \vert y_{\neg i}) = \frac{1}{\mathrm{E}_{\theta \vert y}\!\left[ \frac{1}{p(y_i \vert \theta)} \right]} \; ,
 $$
 
-such that we have \eqref{eq:lpd-hm}. This completes the proof.
+which proves $\eqref{eq:lpd-hm}$.
+
+If the held-out likelihood can vanish, set $L(\theta)=p(y_i\vert\theta)$ and $S=\lbrace\theta:L(\theta)>0\rbrace$, still assuming $L$ finite almost surely under the leave-one-out posterior. The full posterior gives $S$ probability one. Integrating only over $S$, where the reciprocal is defined, yields the more general identity
+
+$$ \label{eq:lpd-support}
+\mathrm{E}_{\theta\vert y}\!\left[\frac{1}{L(\theta)}\right]
+=\int_S\frac{p(\theta\vert y_{\neg i})}{p(y_i\vert y_{\neg i})}\,\mathrm{d}\theta
+=\frac{\Pr(\theta\in S\mid y_{\neg i})}{p(y_i\vert y_{\neg i})}.
+$$
+
+For example, give $\theta=0$ and $\theta=1$ equal prior probabilities and observe a single deterministic measurement $y=\theta=1$. Its leave-one-out predictive probability is $1/2$. Under the full posterior the likelihood is always one, so its harmonic mean is one. Equation $\eqref{eq:lpd-support}$ accounts for the missing half of the prior mass.

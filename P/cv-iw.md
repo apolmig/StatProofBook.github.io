@@ -27,9 +27,9 @@ username: "aloctavodia"
 ---
 
 
-**Theorem:** Let $y = \left\lbrace y_1, \ldots, y_n \right\rbrace$ be a [data set](/D/data) and let $y_i$ be the observation that is left out in the $i$-th fold of a [cross-validation](/D/cvlme), with $y_{\neg i} = y \setminus \left\lbrace y_i \right\rbrace$. Consider a [generative model](/D/gm) with [model parameters](/D/para) $\theta$, [likelihood function](/D/lf) $p(y \vert \theta)$ and [prior distribution](/D/prior) $p(\theta)$, and assume that the observations are [conditionally independent](/D/ind-cond) given $\theta$.
+**Theorem:** Let $y = \left\lbrace y_1, \ldots, y_n \right\rbrace$ be a [data set](/D/data) and let $y_i$ be the observation that is left out in the $i$-th fold of a [cross-validation](/D/cvlme), with $y_{\neg i} = y \setminus \left\lbrace y_i \right\rbrace$. Consider a [generative model](/D/gm) with [model parameters](/D/para) $\theta$, [likelihood function](/D/lf) $p(y \vert \theta)$ and [prior distribution](/D/prior) $p(\theta)$, and assume that the observations are [conditionally independent](/D/ind-cond) given $\theta$. Assume $p(y)$ and $p(y_{\neg i})$ are finite and positive, and $0<p(y_i\vert\theta)<\infty$ almost surely under the leave-one-out posterior. This ensures the full posterior covers the target of the [importance sampling calculation](/P/is-snis).
 
-Then, the [importance weights](/D/iw) relating the [leave-one-out](/D/loocv) [posterior distribution](/D/post) to the full posterior distribution are proportional to the reciprocal of the likelihood of the left-out observation:
+Then, the [importance weights](/D/iw) relating the leave-one-out [posterior distribution](/D/post) to the full posterior distribution are proportional to the reciprocal of the likelihood of the left-out observation:
 
 $$ \label{eq:iw-prop}
 w_i(\theta) \propto \frac{1}{p(y_i \vert \theta)} \; .
@@ -42,13 +42,13 @@ $$ \label{eq:post-full}
 p(\theta \vert y) \propto p(y \vert \theta) \, p(\theta)
 $$
 
-and the [leave-one-out](/D/loocv) is
+and the leave-one-out posterior is
 
 $$ \label{eq:post-loo}
 p(\theta \vert y_{\neg i}) \propto p(y_{\neg i} \vert \theta) \, p(\theta)
 $$
 
-where the [marginal likelihoods](/D/ml) $p(y)$ and $p(y_{\neg i})$ are dropped because they do not depend on $\theta$. The [importance weights](/D/iw) are defined as the ratio of the leave-one-out posterior to the full posterior:
+where the [marginal likelihoods](/D/ml) $p(y)$ and $p(y_{\neg i})$ are dropped because they do not depend on $\theta$. At draws from the full posterior, the [importance weights](/D/iw) equal the ratio of the leave-one-out posterior to the full posterior:
 
 $$ \label{eq:iw-der}
 w_i(\theta) = \frac{p(\theta \vert y_{\neg i})}{p(\theta \vert y)} \propto \frac{p(y_{\neg i} \vert \theta) \, p(\theta)}{p(y \vert \theta) \, p(\theta)} \; .
