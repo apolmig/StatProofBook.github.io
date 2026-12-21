@@ -2,7 +2,7 @@
 layout: proof
 mathjax: true
 
-author: "OpenAI Codex for apolmig"
+author: "apolmig"
 date: 2026-11-30 04:37:00
 
 title: "Strong law of large numbers"
