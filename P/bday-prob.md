@@ -2,7 +2,7 @@
 layout: proof
 mathjax: true
 
-author: "OpenAI Codex for apolmig"
+author: "apolmig"
 date: 2026-11-30 01:35:00
 
 title: "Probability of a shared birthday"
