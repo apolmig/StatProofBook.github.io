@@ -2,7 +2,7 @@
 layout: proof
 mathjax: true
 
-author: "OpenAI Codex for apolmig"
+author: "apolmig"
 date: 2026-11-30 01:51:01
 
 title: "Prediction interval for a new response in simple linear regression"

@@ -2,7 +2,7 @@
 layout: proof
 mathjax: true
 
-author: "OpenAI Codex for apolmig"
+author: "apolmig"
 date: 2026-11-30 10:04:00
 
 title: "Uniqueness of the moment-generating function"

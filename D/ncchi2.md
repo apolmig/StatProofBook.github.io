@@ -2,7 +2,7 @@
 layout: definition
 mathjax: true
 
-author: "OpenAI Codex for apolmig"
+author: "apolmig"
 date: 2026-11-30 10:49:00
 
 title: "Noncentral chi-squared distribution with integer degrees of freedom"
