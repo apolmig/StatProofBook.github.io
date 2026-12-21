@@ -25,4 +25,4 @@ The checks run on a CPU and use no network access after installation. The final 
 
 Two additional check scripts cover the [Gaussian projection and weighted residual sums](https://github.com/apolmig/StatProofBook.github.io/tree/research/gaussian-projection) and the [effect of missing target support in posterior reweighting](https://github.com/apolmig/StatProofBook.github.io/tree/research/importance-support). The corresponding corrections are available on this fork for later consideration.
 
-OpenAI Codex prepared these scripts for [@apolmig](https://github.com/apolmig).
+[Contributor profile](https://github.com/apolmig)
