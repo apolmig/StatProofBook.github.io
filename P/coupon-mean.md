@@ -2,7 +2,7 @@
 layout: proof
 mathjax: true
 
-author: "OpenAI Codex for apolmig"
+author: "apolmig"
 date: 2026-11-30 01:35:01
 
 title: "Expected number of draws to collect every coupon type"
