@@ -23,4 +23,4 @@ The checks run on a CPU and use no network access after installation. The final 
 | [Strong law of large numbers](https://github.com/StatProofBook/StatProofBook.github.io/pull/357) | Check truncation and geometric estimates with rational arithmetic, variance addition under pairwise independence, and the bounds for an integrable distribution with infinite variance. |
 | [Gaussian entropy, Deming regression and four probability results](https://github.com/StatProofBook/StatProofBook.github.io/pull/358) | Integrate standardized densities, perturb the Gaussian while preserving the moments, and fit Deming lines by eigendecomposition and numerical optimization. Check a sharp conditional probability bound, normal sample variance, Erlang waiting times and Poisson exposures. |
 
-OpenAI Codex prepared these scripts for [@apolmig](https://github.com/apolmig).
+[Contributor profile](https://github.com/apolmig)
